@@ -24,15 +24,6 @@ import InternalCAPage from './pages/cert.InternalCAPage';
 import CertAuditLogsPage from './pages/cert.CertAuditLogsPage';
 import SetupRootCAModal from './components/cert.SetupRootCAModal';
 
-// CBOM imports
-import CbomLayout, {
-  CbomDashboardWrapper,
-  CbomInventoryWrapper,
-  CbomRiskWrapper,
-  CbomMigrationWrapper,
-  CbomLogsWrapper
-} from './pages/cbom/CbomLayout';
-
 import './App.css';
 
 const RequireAuth = ({ children }) => {
@@ -141,15 +132,6 @@ function App() {
             <Route element={<MainLayout />}>
               <Route index element={<Navigate to="/dashboard" replace />} />
               <Route path="dashboard" element={<Dashboard />} />
-
-              {/* ── CBOM Module Routes ── */}
-              <Route path="cbom" element={<CbomLayout />}>
-                <Route index element={<CbomDashboardWrapper />} />
-                <Route path="inventory" element={<CbomInventoryWrapper />} />
-                <Route path="risk" element={<CbomRiskWrapper />} />
-                <Route path="migration" element={<CbomMigrationWrapper />} />
-                <Route path="logs" element={<CbomLogsWrapper />} />
-              </Route>
 
               <Route path="pqc-keys" element={<PQCKeys />} />
               <Route path="authentication-keys" element={<AuthenticationKeys />} />

@@ -3,11 +3,35 @@ import { Check, X, AlertTriangle } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import Button from '../components/Button';
 import ContactUsModal from '../components/ContactUsModal';
+import { api } from '../utils/api';
 import './Billing.css';
 
 const Billing = () => {
     const [isContactModalOpen, setIsContactModalOpen] = React.useState(false);
     const [selectedTier, setSelectedTier] = React.useState('Hardware-Anchored PQC');
+    const [activePlanId, setActivePlanId] = React.useState(0);
+
+    React.useEffect(() => {
+        let isMounted = true;
+        api.getProfile()
+            .then((profile) => {
+                if (!isMounted || !profile) return;
+                const validity = profile.plan_validity ? new Date(profile.plan_validity) : null;
+                const isValid = validity && !Number.isNaN(validity.getTime()) && validity > new Date();
+
+                if ((profile.planId === 1 || profile.planId === 2) && isValid) {
+                    setActivePlanId(profile.planId);
+                } else {
+                    setActivePlanId(0);
+                }
+            })
+            .catch(() => {
+                if (isMounted) setActivePlanId(0);
+            });
+        return () => {
+            isMounted = false;
+        };
+    }, []);
 
     const handleContactClick = (tierName) => {
         setSelectedTier(tierName);
@@ -16,20 +40,19 @@ const Billing = () => {
 
     const plans = [
         {
+            id: 0,
             name: 'Developer Tier',
             tagline: 'Post-quantum cryptography for development and testing',
-            featured: true,
             features: [
                 'For experimentation, learning, and integration',
                 'Post-quantum cryptography APIs (ML-KEM, ML-DSA, Hybrid)',
                 'Software-based keys',
                 'Rate-limited usage',
                 'Fast setup for CI/CD and testing'
-            ],
-            buttonText: 'Current Plan',
-            variant: 'secondary'
+            ]
         },
         {
+            id: 1,
             name: 'Hardware-Anchored PQC',
             tagline: 'Production-grade, hardware-anchored post-quantum cryptography with FIPS Level 3 key protection',
             features: [
@@ -40,11 +63,10 @@ const Billing = () => {
                 'Secure key lifecycle management',
                 'Signed, immutable audit logs',
                 'Low-latency, developer-friendly APIs'
-            ],
-            buttonText: 'Contact Us',
-            variant: 'primary'
+            ]
         },
         {
+            id: 2,
             name: 'PQC Cloud HSM',
             tagline: 'Enterprise-grade post-quantum cloud HSM with certified hardware security',
             features: [
@@ -54,11 +76,17 @@ const Billing = () => {
                 'Strong key custody and access controls',
                 'High availability and scalability',
                 'Compliance-ready audit and reporting'
-            ],
-            buttonText: 'Contact Us',
-            variant: 'primary'
+            ]
         }
-    ];
+    ].map((plan) => {
+        const isCurrent = plan.id === activePlanId;
+        return {
+            ...plan,
+            featured: isCurrent,
+            buttonText: isCurrent ? 'Current Plan' : 'Contact Us',
+            variant: isCurrent ? 'secondary' : 'primary'
+        };
+    });
 
     const comparisonData = [
         { feature: 'PQC algorithms', dev: true, pro: true, enterprise: true },
