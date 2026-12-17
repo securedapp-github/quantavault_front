@@ -3,7 +3,7 @@ import { Check, X, AlertTriangle } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import Button from '../components/Button';
 import ContactUsModal from '../components/ContactUsModal';
-import { api } from '../utils/api';
+import api from '../utils/api';
 import './Billing.css';
 
 const Billing = () => {
