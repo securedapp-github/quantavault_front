@@ -77,6 +77,22 @@ const Login = () => {
     flow: 'auth-code',
   });
 
+  const isDevLoginEnabled = import.meta.env.VITE_DEV_LOGIN === 'true';
+
+  const handleDevLogin = async () => {
+    setError('');
+    setLoading(true);
+    try {
+      const result = await api.devLogin();
+      login(result.user, result.token, result.rs256_token);
+      navigate('/dashboard');
+    } catch (err) {
+      setLoading(false);
+      console.error('Dev login failed:', err);
+      setError(err.message || 'Dev login failed');
+    }
+  };
+
   const handleAction = () => {
     if (isAuthenticated) {
       logout();
@@ -148,6 +164,17 @@ const Login = () => {
               </>
             )}
           </Button>
+
+          {!isAuthenticated && isDevLoginEnabled && (
+            <Button
+              variant="secondary"
+              className="google-login-btn"
+              onClick={handleDevLogin}
+              style={{ marginTop: '10px' }}
+            >
+              Dev Login (User #5)
+            </Button>
+          )}
 
           {error && <p style={{ color: '#FF4757', marginTop: '8px', fontSize: '13px' }}>{error}</p>}
         </div>

@@ -39,12 +39,7 @@ const Sidebar = ({ isOpen, onClose }) => {
 
     // Certificate Manager sub-items
     const certNavItems = [
-        { path: '/cert-manager', label: 'Overview', icon: <Award size={20} />, end: true },
-        { path: '/cert-manager/certificates', label: 'Certificates', icon: <FileBadge size={20} />, end: false },
-        { path: '/cert-manager/keys', label: 'Cert Keys', icon: <ShieldCheck size={20} />, end: false },
-        { path: '/cert-manager/csr', label: 'Generate CSR', icon: <ScrollText size={20} />, end: false },
-        { path: '/cert-manager/internal-ca', label: 'Internal CA', icon: <Shield size={20} />, end: false },
-        { path: '/cert-manager/audit', label: 'Cert Audit Logs', icon: <Activity size={20} />, end: false },
+        { path: '/cert-manager', label: 'Cert Manager (CA)', icon: <Award size={20} />, end: true },
     ];
 
     const location = useLocation();

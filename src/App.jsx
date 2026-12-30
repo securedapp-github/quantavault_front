@@ -15,14 +15,7 @@ import { QuantumProvider, useQuantum } from './context/QuantumContext';
 import { useTheme } from './context/ThemeContext';
 import GlobalLoader from './components/GlobalLoader';
 import { GoogleOAuthProvider } from '@react-oauth/google';
-import { CertProvider, useCert } from './context/cert.CertContext';
-import CertManagerOverview from './pages/cert.CertManagerOverview';
-import CertificatesPage from './pages/cert.CertificatesPage';
-import CertKeysPage from './pages/cert.CertKeysPage';
-import GenerateCSRPage from './pages/cert.GenerateCSRPage';
-import InternalCAPage from './pages/cert.InternalCAPage';
-import CertAuditLogsPage from './pages/cert.CertAuditLogsPage';
-import SetupRootCAModal from './components/cert.SetupRootCAModal';
+import CertManagerPage from './pages/CertManagerPage';
 
 import './App.css';
 
@@ -42,31 +35,7 @@ const RedirectIfAuth = ({ children }) => {
   return children;
 };
 
-const CertLayout = () => {
-  const { keys, loading } = useCert();
-  const location = useLocation();
-  const hasRootCA = keys.some(k => k.caType === 'ROOT');
-
-  if (loading) {
-    return (
-      <div style={{ padding: 48, textAlign: 'center', color: 'var(--color-text-secondary)' }}>
-        Loading Certificate Manager...
-      </div>
-    );
-  }
-
-  // Block access to CSR and Issuing CA pages if Root CA is not set up
-  if (!hasRootCA && (location.pathname.includes('/csr') || location.pathname.includes('/internal-ca'))) {
-    return <Navigate to="/cert-manager" replace />;
-  }
-
-  return (
-    <>
-      <Outlet />
-      {!hasRootCA && <SetupRootCAModal />}
-    </>
-  );
-};
+const CertLayout = () => <Outlet />;
 
 const MainLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -117,7 +86,7 @@ function App() {
 
   return (
     <QuantumProvider>
-      <CertProvider>
+
         <GlobalLoader />
         <Toaster position="top-center" />
         <Router>
@@ -142,17 +111,13 @@ function App() {
 
               {/* ── Certificate Manager routes ── */}
               <Route element={<CertLayout />}>
-                <Route path="cert-manager" element={<CertManagerOverview />} />
-                <Route path="cert-manager/certificates" element={<CertificatesPage />} />
-                <Route path="cert-manager/keys" element={<CertKeysPage />} />
-                <Route path="cert-manager/csr" element={<GenerateCSRPage />} />
-                <Route path="cert-manager/internal-ca" element={<InternalCAPage />} />
-                <Route path="cert-manager/audit" element={<CertAuditLogsPage />} />
+                <Route path="cert-manager" element={<CertManagerPage />} />
+                <Route path="cert-manager/*" element={<CertManagerPage />} />
               </Route>
             </Route>
           </Routes>
         </Router>
-      </CertProvider>
+
     </QuantumProvider>
   );
 }

@@ -1,0 +1,176 @@
+.cert-manager-page .cert-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--color-border, rgba(255, 255, 255, 0.1));
+    padding-bottom: 12px;
+}
+
+.cert-manager-page .cert-alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+.cert-manager-page .cert-alert-success {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #10b981;
+}
+
+.cert-manager-page .cert-alert-error {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+}
+
+.cert-manager-page .cert-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.cert-manager-page .cert-card {
+    background: var(--color-bg-card, rgba(255, 255, 255, 0.03));
+    border: 1px solid var(--color-border, rgba(255, 255, 255, 0.1));
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.cert-manager-page .cert-card h3 {
+    margin: 0 0 14px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-text-primary, #f8fafc);
+}
+
+.cert-manager-page .cert-form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    align-items: center;
+}
+
+.cert-manager-page .cert-input,
+.cert-manager-page .cert-select,
+.cert-manager-page .cert-textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border, rgba(255, 255, 255, 0.15));
+    background: var(--color-bg-input, rgba(0, 0, 0, 0.25));
+    color: var(--color-text-primary, #f8fafc);
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.cert-manager-page .cert-input:focus,
+.cert-manager-page .cert-select:focus,
+.cert-manager-page .cert-textarea:focus {
+    border-color: var(--color-primary, #6366f1);
+}
+
+.cert-manager-page .cert-table-wrap {
+    overflow-x: auto;
+}
+
+.cert-manager-page .cert-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.cert-manager-page .cert-table th,
+.cert-manager-page .cert-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
+}
+
+.cert-manager-page .cert-table th {
+    color: var(--color-text-secondary, #94a3b8);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.cert-manager-page .cert-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(99, 102, 241, 0.15);
+    color: #818cf8;
+}
+
+.cert-manager-page .cert-badge-hsm {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+}
+
+.cert-manager-page .cert-badge-revoked {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+.cert-manager-page .cert-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.cert-manager-page .cert-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: var(--color-text-secondary, #cbd5e1);
+}
+
+.cert-manager-page .cert-output {
+    margin: 0;
+    padding: 14px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--color-border, rgba(255, 255, 255, 0.1));
+    color: #e2e8f0;
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.cert-manager-page .cert-empty {
+    color: var(--color-text-secondary, #94a3b8);
+    font-size: 13px;
+    padding: 12px 0;
+}
+
+.cert-manager-page .cert-tree {
+    display: grid;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.cert-manager-page .cert-tree-node {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border, rgba(255, 255, 255, 0.1));
+    background: rgba(255, 255, 255, 0.02);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cert-manager-page .cert-tree-children {
+    margin-left: 24px;
+    padding-left: 14px;
+    border-left: 2px solid var(--color-border, rgba(255, 255, 255, 0.12));
+    display: grid;
+    gap: 8px;
+    margin-top: 8px;
+}
